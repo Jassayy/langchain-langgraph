@@ -26,9 +26,10 @@ response = model_with_tools.invoke(messages)
 
 messages.append(response)
 
-for call in response.tool_calls:
-    result = multiply.invoke(call)
-    messages.append(result)
+if response.tool_calls:
+    for call in response.tool_calls:
+        result = multiply.invoke(call)
+        messages.append(result)
+    response = model_with_tools.invoke(messages)
 
-final = model_with_tools.invoke(messages)
-print(f"Model: {final.text}")
+print(f"Model: {response.text}")
